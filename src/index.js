@@ -320,6 +320,10 @@ async function updateState(
     path.join(GIT_DIR, "slow-zones-current.csv"),
     csv,
   );
+  await fs.promises.writeFile(
+    path.join(GIT_DIR, "diff-current.md"),
+    diffedTables,
+  );
 
   // Day folders
   await fs.promises.copyFile(
@@ -331,13 +335,17 @@ async function updateState(
     path.join(GIT_DIR, "slow-zones-current.csv"),
     path.join(dateDir, "slow-zones.csv"),
   );
+  await fs.promises.copyFile(
+    path.join(GIT_DIR, "diff-current.md"),
+    path.join(dateDir, "diff.md"),
+  );
 
   // Update readme
   await fs.promises.writeFile(
     path.join(GIT_DIR, "README.md"),
     readmeTemplate
-      .replace("--- table goes here ---", diffedTables)
-      .replace("--- updated date goes here---", niceDate),
+      .replaceAll("--- table goes here ---", diffedTables)
+      .replaceAll("--- updated date goes here---", niceDate),
   );
 
   // This is goofy, I doubt most people would want to have this running
