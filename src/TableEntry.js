@@ -91,7 +91,8 @@ const STATIONS = {
 };
 
 function normalizeStationName(string) {
-  return string.toLowerCase().replace(/[-. ']/g, "");
+  // todo, build regexes for each station name or smth cause this is rediculous
+  return string.toLowerCase().replace(/[-. ']/g, "").replace(/\(.+\)/g, "").trim();
 }
 
 // Cache for normalized station names
