@@ -18,7 +18,7 @@ const STATIONS = {
     "Wilson",
     "Yorkdale",
     "Lawrence West",
-    "Glencarin",
+    "Glencairn",
     ["Cedarvale", "Eglinton West"],
     "St. Clair West",
     "Dupont",
@@ -144,6 +144,7 @@ function sort(direction, stn1, stn2) {
 // Make sure to handle nulls
 // returns [Index, Station1 Display Name, Station2 Display Name, Direction]
 function orderDirection(line, directionTerminus, stn1Name, stn2Name) {
+  console.log(stn2Name)
   let terminusDetails = matchStationName(line, directionTerminus);
 
   let stn1 = matchStationName(line, stn1Name);
